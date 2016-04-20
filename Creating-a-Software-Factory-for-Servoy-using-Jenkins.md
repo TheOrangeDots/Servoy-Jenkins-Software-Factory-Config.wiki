@@ -1,6 +1,29 @@
 This page assumes the steps under [install jenkins](install Jenkins) have been performed
 
 # Post installation steps for a Servoy Software Factory
+### Install Servoy Developer
+To export Servoy solutions and/or run UnitTests, a Servoy Developer installation is required. The build configuration contained in this repository assumes Servoy Developer is installed in C:/Servoy. If Servoy Developer is installed in another location, this needs to be specified when configuring the Jenkins Job, by setting the `servoy.install.dir` in the Properties setting of the Invoke Ant Build step.
+
+### Modify servoy.properties
+After installing Servoy Developer, the `servoy.properties` file location in `{Servoy Developer install location}/application_server` needs to be modified slightly. Open the file in a text editor and:
+
+1. Change the root log level from WARN to INFO to get more useful log information
+```
+log4j.rootCategory=INFO, file, stdout
+```
+1. Update/add entries for specific loggers to WARN to prevent too much log being generated:
+```
+log4j.logger.com.servoy.j2db.util.Debug=WARN
+log4j.logger.org.apache.wicket=WARN
+log4j.logger.org.hibernate=WARN
+log4j.logger.org.quartz=WARN
+log4j.logger.wicket=WARN
+```
+1. Update the log file location entry to allow dynamic logfile location and naming
+```
+log4j.appender.file.File=${test.log.location}
+```
+
 ### ANT + ANT Contrib
 
 ### Alter CSP setting
@@ -16,8 +39,6 @@ Jenkins stand-alone install: modify {Jenkins install}/jenkins.xml > arguments no
 ### Additional plugins to install
 ##### HTML Publisher
 ##### Cobertura
-
-
 
 ### Install NodeJS + Plato, Istanbul, node-uuid and request
 Several parts of the Servoy Software Factory use [NodeJS](https://nodejs.org) to perform tasks. If NodeJS is not yet installed on the machine that runs Jenkins, [download](https://nodejs.org/en/download/) and install NodeJS first.
