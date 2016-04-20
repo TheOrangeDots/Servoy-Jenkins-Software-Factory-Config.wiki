@@ -26,6 +26,7 @@ Jenkins stand-alone install: modify {Jenkins install}/jenkins.xml > arguments no
 
 ### Additional plugins to install
 ##### HTML Publisher
+##### Cobertura
 
 ##### Source Control plugins
 | SCM| Pre-installed |
