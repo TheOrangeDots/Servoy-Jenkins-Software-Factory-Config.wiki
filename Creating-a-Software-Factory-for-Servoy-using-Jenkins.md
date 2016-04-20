@@ -1,4 +1,4 @@
-This page assumes the steps under @Installing Jenkins have been performed
+This page assumes the steps under [install jenkins](install Jenkins) have been performed
 
 # Post installation steps for a Servoy Software Factory
 ### ANT + ANT Contrib
